@@ -1,0 +1,3267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>森境 KISO｜台灣頂級室內私人訂製桑拿建築・雙效遠紅外線與芬蘭石蒸</title>
+  <meta name="description" content="森境 KISO 專為台灣高樓層豪宅、別墅衛浴與私人會所打造的嵌入式遠紅外線與芬蘭石蒸雙效桑拿房。採全預約制私人鑑賞與一對一建築訂製服務。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — CHARRED CEDAR & CHAMPAGNE GOLD LUXURY SYSTEM
+       ========================================================================== */
+    :root {
+      --bg-obsidian: #090807;
+      --bg-basalt: #100E0C;
+      --bg-cedar: #171310;
+      --bg-cedar-elevated: #201A15;
+      --bg-glass: rgba(16, 14, 12, 0.78);
+
+      --text-ivory: #F5F0E8;
+      --text-stone: #BEB4A7;
+      --text-muted: #867B6E;
+
+      --accent-amber: #D49B54;
+      --accent-amber-soft: #E8C088;
+      --accent-copper: #C5A059;
+      --accent-glow: rgba(212, 155, 84, 0.22);
+
+      --border-hairline: rgba(212, 155, 84, 0.16);
+      --border-strong: rgba(212, 155, 84, 0.42);
+
+      --font-display: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif;
+      --font-serif: 'Noto Serif TC', 'Cormorant Garamond', serif;
+      --font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --container-max: 1320px;
+      --header-height: 78px;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-ivory);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-ivory);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Architectural Film Noise Texture Overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    ::selection {
+      background: rgba(212, 155, 84, 0.32);
+      color: var(--text-ivory);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(20px, 4vw, 48px);
+    }
+
+    .section {
+      padding-block: clamp(76px, 9vw, 132px);
+      position: relative;
+    }
+
+    .section-divider {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, var(--border-hairline) 20%, var(--border-hairline) 80%, transparent);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent-amber), transparent);
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(1.85rem, 3.4vw, 3.05rem);
+      line-height: 1.24;
+      letter-spacing: 0.03em;
+      color: var(--text-ivory);
+    }
+
+    .section-lead {
+      margin-top: 18px;
+      max-width: 640px;
+      color: var(--text-stone);
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.85;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .serif-num {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s var(--ease-out-expo), transform 0.85s var(--ease-out-expo);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      font-size: 0.88rem;
+      letter-spacing: 0.12em;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.35s var(--ease-out-expo);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #D49B54 0%, #B77E3A 100%);
+      color: #0B0907;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(212, 155, 84, 0.18);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #E3B06E 0%, #C88C46 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(212, 155, 84, 0.28);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.02);
+      border-color: var(--border-strong);
+      color: var(--text-ivory);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent-amber-soft);
+      background: rgba(212, 155, 84, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      padding: 10px 16px;
+      color: var(--accent-amber-soft);
+      border-color: transparent;
+      background: transparent;
+    }
+    .btn-ghost:hover {
+      background: rgba(212, 155, 84, 0.08);
+    }
+
+    /* ==========================================================================
+       3. HEADER & MOBILE NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      z-index: 1000;
+      transition: background-color 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.is-scrolled {
+      background-color: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom-color: var(--border-hairline);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      background: rgba(212, 155, 84, 0.06);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      letter-spacing: 0.16em;
+      font-weight: 600;
+      color: var(--text-ivory);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.24em;
+      color: var(--accent-amber);
+      margin-top: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 2vw, 28px);
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      color: var(--text-stone);
+      transition: color 0.25s ease;
+      position: relative;
+      padding-block: 6px;
+      white-space: nowrap;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent-amber);
+      transition: width 0.3s var(--ease-out-expo);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-ivory);
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-cta {
+      padding: 10px 20px;
+      font-size: 0.8rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-hairline);
+      color: var(--text-ivory);
+      width: 42px;
+      height: 42px;
+      border-radius: 2px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: var(--header-height) 0 0 0;
+      background: rgba(10, 9, 8, 0.96);
+      backdrop-filter: blur(20px);
+      z-index: 999;
+      padding: 36px 24px;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .mobile-drawer.is-open {
+      display: flex;
+    }
+    .mobile-drawer a {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      letter-spacing: 0.1em;
+      padding-block: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+      color: var(--text-ivory);
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION
+       ========================================================================== */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding-top: calc(var(--header-height) + 40px);
+      padding-bottom: 64px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 75% 32%, rgba(212, 155, 84, 0.14), transparent 52%),
+        radial-gradient(circle at 18% 82%, rgba(168, 96, 40, 0.10), transparent 46%),
+        var(--bg-obsidian);
+    }
+
+    .hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.72;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(32px, 5vw, 72px);
+      align-items: center;
+    }
+
+    .hero-headline {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(2.25rem, 4.4vw, 3.95rem);
+      line-height: 1.18;
+      letter-spacing: 0.03em;
+      color: var(--text-ivory);
+    }
+
+    .hero-headline .accent-line {
+      color: var(--accent-amber-soft);
+      display: block;
+      margin-top: 6px;
+    }
+
+    .hero-subcopy {
+      margin-top: 24px;
+      max-width: 560px;
+      font-size: 1.04rem;
+      color: var(--text-stone);
+      font-weight: 300;
+      line-height: 1.9;
+    }
+
+    .hero-cta-group {
+      margin-top: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .hero-specs-strip {
+      margin-top: 48px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .hero-spec-item strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--accent-amber-soft);
+    }
+
+    .hero-spec-item span {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* Hero Visual Frame with Image + SVG Architectural Fallback */
+    .hero-visual-frame {
+      position: relative;
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-cedar);
+      aspect-ratio: 4 / 5;
+      box-shadow: 0 36px 80px rgba(0, 0, 0, 0.72);
+    }
+
+    .media-frame {
+      position: relative;
+      overflow: hidden;
+      background: #14100D;
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s var(--ease-out-expo), opacity 0.5s ease;
+    }
+
+    .media-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .media-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    .media-frame.is-fallback img {
+      display: none;
+    }
+    .media-frame.is-fallback .media-fallback {
+      display: block;
+    }
+
+    .hero-visual-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9, 8, 7, 0.12) 0%, rgba(9, 8, 7, 0.25) 55%, rgba(9, 8, 7, 0.92) 100%);
+      pointer-events: none;
+    }
+
+    .hero-visual-caption {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 24px;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding: 16px 18px;
+      background: rgba(16, 14, 12, 0.76);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-hairline);
+      border-radius: 2px;
+    }
+
+    .hero-visual-caption .label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      color: var(--accent-amber);
+    }
+
+    .hero-visual-caption .title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--text-ivory);
+      margin-top: 4px;
+    }
+
+    .inquiry-pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      padding: 6px 10px;
+      border: 1px solid var(--border-strong);
+      color: var(--accent-amber-soft);
+      background: rgba(212, 155, 84, 0.08);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       5. SECTION 2: DUAL-MODE THERMAL & CHROMOTHERAPY SIMULATOR
+       ========================================================================== */
+    .simulator-shell {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 32px;
+      background: var(--bg-basalt);
+      border: 1px solid var(--border-hairline);
+      border-radius: 3px;
+      padding: clamp(20px, 3vw, 38px);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    }
+
+    .cabin-viewport {
+      position: relative;
+      border-radius: 2px;
+      overflow: hidden;
+      background: #0D0B09;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      min-height: 440px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cabin-glow-layer {
+      position: absolute;
+      inset: 0;
+      transition: background 0.7s ease, opacity 0.7s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cabin-steam-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .cabin-svg {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      min-height: 380px;
+      display: block;
+    }
+
+    .cabin-hud-top {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      right: 18px;
+      z-index: 4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .hud-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: rgba(12, 10, 9, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      color: var(--text-ivory);
+    }
+
+    .hud-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-amber);
+      box-shadow: 0 0 10px var(--accent-amber);
+      animation: pulseDot 2.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.55; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+
+    .cabin-telemetry-bar {
+      position: relative;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--border-hairline);
+      background: rgba(12, 10, 9, 0.9);
+      backdrop-filter: blur(10px);
+    }
+
+    .telemetry-cell {
+      padding: 14px 16px;
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .telemetry-cell:last-child {
+      border-right: none;
+    }
+    .telemetry-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .telemetry-value {
+      font-family: var(--font-mono);
+      font-size: 1.18rem;
+      font-weight: 500;
+      color: var(--accent-amber-soft);
+      margin-top: 4px;
+    }
+
+    /* Simulator Controls */
+    .simulator-controls {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .control-block-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      color: var(--accent-amber);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .mode-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mode-btn {
+      text-align: left;
+      padding: 16px 18px;
+      background: var(--bg-cedar);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-out-expo);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .mode-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-cedar-elevated);
+    }
+
+    .mode-btn.is-active {
+      border-color: var(--accent-amber);
+      background: linear-gradient(135deg, rgba(212, 155, 84, 0.14), rgba(23, 19, 16, 0.96));
+      box-shadow: inset 3px 0 0 var(--accent-amber);
+    }
+
+    .mode-btn-title {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      color: var(--text-ivory);
+      font-weight: 500;
+    }
+
+    .mode-btn-desc {
+      font-size: 0.82rem;
+      color: var(--text-stone);
+      margin-top: 4px;
+      line-height: 1.55;
+    }
+
+    .mode-btn-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-amber-soft);
+      white-space: nowrap;
+      padding: 3px 8px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .chromo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .chromo-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--bg-cedar);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-align: left;
+    }
+
+    .chromo-btn.is-active {
+      border-color: var(--accent-amber-soft);
+      background: var(--bg-cedar-elevated);
+    }
+
+    .chromo-swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .chromo-meta strong {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-ivory);
+    }
+
+    .chromo-meta span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .sim-insight-box {
+      padding: 16px 18px;
+      background: rgba(212, 155, 84, 0.05);
+      border-left: 2px solid var(--accent-amber);
+      font-size: 0.86rem;
+      color: var(--text-stone);
+      line-height: 1.75;
+    }
+
+    /* ==========================================================================
+       6. SECTION 3: FOUR INDOOR ARCHITECTURAL SERIES (BY INQUIRY ONLY)
+       ========================================================================== */
+    .series-grid {
+      margin-top: 52px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .tier-card {
+      background: var(--bg-basalt);
+      border: 1px solid var(--border-hairline);
+      border-radius: 3px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.45s var(--ease-out-expo), border-color 0.45s ease;
+    }
+
+    .tier-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+    }
+
+    .tier-media {
+      height: 280px;
+      position: relative;
+    }
+
+    .tier-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 35%, rgba(16, 14, 12, 0.92) 100%);
+      pointer-events: none;
+    }
+
+    .tier-code-badge {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      z-index: 2;
+      padding: 6px 12px;
+      background: rgba(9, 8, 7, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      color: var(--accent-amber-soft);
+    }
+
+    .tier-body {
+      padding: 26px 28px 28px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .tier-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .tier-name {
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      font-weight: 500;
+      color: var(--text-ivory);
+    }
+
+    .tier-inquiry-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: var(--accent-amber);
+      text-transform: uppercase;
+    }
+
+    .tier-desc {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--text-stone);
+      line-height: 1.75;
+    }
+
+    .tier-specs {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 18px;
+    }
+
+    .tier-spec-row span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .tier-spec-row strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-ivory);
+      margin-top: 2px;
+    }
+
+    .tier-footer {
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       7. SECTION 4: TAIWAN HIGH-RISE ARCHITECTURAL ENGINEERING
+       ========================================================================== */
+    .engineering-grid {
+      margin-top: 52px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    .blueprint-box {
+      position: relative;
+      background: var(--bg-basalt);
+      border: 1px solid var(--border-hairline);
+      border-radius: 3px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .blueprint-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(212, 155, 84, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 155, 84, 0.045) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+    .blueprint-stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      aspect-ratio: 16 / 11;
+    }
+
+    .hotspot-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--accent-amber-soft);
+      background: rgba(16, 14, 12, 0.88);
+      color: var(--accent-amber-soft);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.3s ease;
+      z-index: 4;
+      box-shadow: 0 0 0 0 rgba(212, 155, 84, 0.45);
+      animation: hotspotPulse 2.8s infinite;
+    }
+
+    @keyframes hotspotPulse {
+      0% { box-shadow: 0 0 0 0 rgba(212, 155, 84, 0.42); }
+      70% { box-shadow: 0 0 0 12px rgba(212, 155, 84, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(212, 155, 84, 0); }
+    }
+
+    .hotspot-btn.is-active, .hotspot-btn:hover {
+      background: var(--accent-amber);
+      color: #090807;
+      font-weight: 600;
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+
+    .engineering-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .eng-card {
+      padding: 20px 22px;
+      background: var(--bg-basalt);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .eng-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .eng-card.is-active {
+      border-color: var(--accent-amber);
+      background: linear-gradient(135deg, rgba(212, 155, 84, 0.10), var(--bg-cedar));
+    }
+
+    .eng-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .eng-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent-amber);
+      margin-right: 12px;
+    }
+
+    .eng-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      color: var(--text-ivory);
+    }
+
+    .eng-metric {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-amber-soft);
+      white-space: nowrap;
+    }
+
+    .eng-body {
+      margin-top: 10px;
+      font-size: 0.87rem;
+      color: var(--text-stone);
+      line-height: 1.75;
+    }
+
+    /* ==========================================================================
+       8. SECTION 5: RARE TIMBERS & TACTILE MATERIALS
+       ========================================================================== */
+    .materials-grid {
+      margin-top: 52px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .material-card {
+      background: var(--bg-basalt);
+      border: 1px solid var(--border-hairline);
+      border-radius: 3px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.35s ease, transform 0.35s var(--ease-out-expo);
+    }
+
+    .material-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-4px);
+    }
+
+    .material-swatch {
+      height: 185px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .material-grain-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .material-origin-tag {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      padding: 4px 10px;
+      background: rgba(9, 8, 7, 0.8);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: var(--accent-amber-soft);
+    }
+
+    .material-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .material-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--text-ivory);
+    }
+
+    .material-en {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--accent-amber);
+      margin-top: 2px;
+    }
+
+    .material-desc {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--text-stone);
+      line-height: 1.75;
+    }
+
+    .material-props {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       9. SECTION 6: BESPOKE SAUNA CONFIGURATOR (BY INQUIRY ONLY)
+       ========================================================================== */
+    .configurator-layout {
+      margin-top: 52px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .config-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .config-group {
+      background: var(--bg-basalt);
+      border: 1px solid var(--border-hairline);
+      border-radius: 3px;
+      padding: 24px 26px;
+    }
+
+    .config-group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .config-group-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--text-ivory);
+    }
+
+    .config-step-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: var(--accent-amber);
+    }
+
+    .option-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .option-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .cfg-option {
+      padding: 14px 16px;
+      background: var(--bg-cedar);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 2px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .cfg-option:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-cedar-elevated);
+    }
+
+    .cfg-option.is-selected {
+      border-color: var(--accent-amber);
+      background: linear-gradient(135deg, rgba(212, 155, 84, 0.15), var(--bg-cedar));
+      box-shadow: inset 0 0 0 1px rgba(212, 155, 84, 0.25);
+    }
+
+    .cfg-option-title {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-ivory);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cfg-option-sub {
+      margin-top: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .timber-chip {
+      width: 14px;
+      height: 14px;
+      border-radius: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    /* Sticky Spec Sheet Summary */
+    .spec-sheet-card {
+      position: sticky;
+      top: calc(var(--header-height) + 24px);
+      background: linear-gradient(180deg, #16120F 0%, #0E0C0A 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      padding: 28px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    .spec-sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .spec-id-code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-amber-soft);
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+      word-break: break-all;
+    }
+
+    .spec-preview-box {
+      margin-top: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: #0A0807;
+      border-radius: 2px;
+      padding: 14px;
+    }
+
+    .spec-list {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      font-size: 0.84rem;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
+    }
+
+    .spec-row span {
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .spec-row strong {
+      color: var(--text-ivory);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .spec-addons-tags {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .addon-tag {
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(212, 155, 84, 0.08);
+      color: var(--accent-amber-soft);
+      border-radius: 2px;
+    }
+
+    .spec-inquiry-note {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.78rem;
+      color: var(--text-stone);
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       10. SECTION 7: PRIVATE SHOWROOM & IN-HOME CONSULTATION BOOKING
+       ========================================================================== */
+    .booking-wrapper {
+      margin-top: 52px;
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 36px;
+      background: var(--bg-basalt);
+      border: 1px solid var(--border-hairline);
+      border-radius: 3px;
+      padding: clamp(24px, 4vw, 48px);
+    }
+
+    .showroom-list {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .showroom-item {
+      padding: 18px 20px;
+      background: var(--bg-cedar);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 2px;
+    }
+
+    .showroom-city {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      color: var(--accent-amber);
+    }
+
+    .showroom-name {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      color: var(--text-ivory);
+      margin-top: 4px;
+    }
+
+    .showroom-addr {
+      font-size: 0.84rem;
+      color: var(--text-stone);
+      margin-top: 4px;
+    }
+
+    .booking-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .synced-spec-banner {
+      padding: 14px 16px;
+      background: rgba(212, 155, 84, 0.09);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .synced-spec-banner .meta {
+      font-size: 0.82rem;
+      color: var(--text-ivory);
+    }
+
+    .synced-spec-banner .meta span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-amber-soft);
+      margin-top: 2px;
+    }
+
+    .role-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .role-tab {
+      padding: 12px 14px;
+      background: var(--bg-cedar);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 2px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+
+    .role-tab.is-active {
+      border-color: var(--accent-amber);
+      background: rgba(212, 155, 84, 0.14);
+      color: var(--accent-amber-soft);
+      font-weight: 500;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group label {
+      font-size: 0.8rem;
+      color: var(--text-stone);
+      letter-spacing: 0.04em;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 12px 14px;
+      background: #0B0A09;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 2px;
+      color: var(--text-ivory);
+      font-size: 0.92rem;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: var(--accent-amber);
+      box-shadow: 0 0 0 3px rgba(212, 155, 84, 0.12);
+    }
+
+    /* ==========================================================================
+       11. FOOTER & MODAL & TOAST
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      padding-block: 54px;
+      background: #070605;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 4, 4, 0.84);
+      backdrop-filter: blur(12px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      background: #14110E;
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      padding: 34px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85);
+      position: relative;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 2100;
+      padding: 14px 20px;
+      background: #1B1611;
+      border: 1px solid var(--accent-amber);
+      color: var(--text-ivory);
+      font-size: 0.84rem;
+      border-radius: 2px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      transform: translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s var(--ease-out-expo);
+    }
+
+    .toast.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .simulator-shell,
+      .engineering-grid,
+      .configurator-layout,
+      .booking-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .hero-visual-frame {
+        aspect-ratio: 16 / 11;
+      }
+      .spec-sheet-card {
+        position: static;
+      }
+      .materials-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links,
+      .header-cta {
+        display: none;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .series-grid,
+      .option-grid-3,
+      .option-grid-2,
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .cabin-telemetry-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hero-specs-strip {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER
+       ======================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-logo" aria-label="森境 KISO 首頁">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="18" height="18" stroke="#D49B54" stroke-width="1.3"/>
+            <line x1="8" y1="6" x2="8" y2="18" stroke="#E8C088" stroke-width="1.2"/>
+            <line x1="12" y1="6" x2="12" y2="18" stroke="#D49B54" stroke-width="1.2"/>
+            <line x1="16" y1="6" x2="16" y2="18" stroke="#E8C088" stroke-width="1.2"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">森境 KISO</span>
+          <span class="brand-sub">PRIVATE THERMAL ARCHITECTURE</span>
+        </span>
+      </a>
+
+      <nav aria-label="主導覽列">
+        <ul class="nav-links">
+          <li><a href="#simulator">雙效熱療模擬</a></li>
+          <li><a href="#series">室內級距系列</a></li>
+          <li><a href="#engineering">高樓適配工程</a></li>
+          <li><a href="#materials">珍稀木種</a></li>
+          <li><a href="#configurator">訂製配置器</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#booking" class="btn btn-primary header-cta">預約私人鑑賞</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="開啟選單" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="#simulator" class="mobile-nav-link">雙效熱療與色光模擬</a>
+    <a href="#series" class="mobile-nav-link">室內私人級距系列</a>
+    <a href="#engineering" class="mobile-nav-link">台灣高樓適配工程</a>
+    <a href="#materials" class="mobile-nav-link">珍稀木種鑑賞</a>
+    <a href="#configurator" class="mobile-nav-link">私人桑拿訂製配置器</a>
+    <a href="#booking" class="btn btn-primary" style="margin-top: 12px;">預約私人鑑賞 & 到府丈量</a>
+  </div>
+
+  <!-- ========================================================================
+       SECTION 1: HERO
+       ======================================================================== -->
+  <section class="hero" id="hero">
+    <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">TAIWAN BESPOKE INDOOR SAUNA · EST. TAIPEI</span>
+        <h1 class="hero-headline">
+          將北歐熱石與阿里山檜韻，
+          <span class="accent-line">嵌進私宅的靜謐日常。</span>
+        </h1>
+        <p class="hero-subcopy">
+          專為台灣高樓層豪宅、別墅主浴與私人會所研發的嵌入式雙效桑拿建築。
+          在一平方公尺以上的居家留白裡，自由切換芬蘭火山石瞬蒸與全光譜遠紅外線深層療癒，以無塵乾式榫接工藝，為屋主打造專屬的夜間避風港。
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#configurator" class="btn btn-primary">啟動私人訂製配置</a>
+          <a href="#simulator" class="btn btn-outline">體驗雙效熱療模擬</a>
+        </div>
+
+        <div class="hero-specs-strip">
+          <div class="hero-spec-item">
+            <strong>45°C — 95°C</strong>
+            <span>遠紅外線 / 芬蘭石蒸雙效溫域</span>
+          </div>
+          <div class="hero-spec-item">
+            <strong>&le; 85 cm 模組</strong>
+            <span>符合台灣豪宅客貨梯無塵進場</span>
+          </div>
+          <div class="hero-spec-item">
+            <strong>&lt; 28 dB 靜音</strong>
+            <span>熱交換排風・全室氣密零滲濕</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual-frame">
+        <div class="media-frame" style="width:100%; height:100%;" data-fallback="hero">
+          <img
+            src="https://images.pexels.com/photos/39237322/pexels-photo-39237322.jpeg?auto=compress&cs=tinysrgb&w=1400"
+            alt="森境 KISO 室內現代原木桑拿房暖光實景"
+            loading="eager"
+            onerror="handleMediaFallback(this)"
+          />
+          <svg class="media-fallback" viewBox="0 0 640 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="fbWood" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#221912"/>
+                <stop offset="55%" stop-color="#140F0B"/>
+                <stop offset="100%" stop-color="#0A0807"/>
+              </linearGradient>
+              <radialGradient id="fbGlow" cx="50%" cy="42%" r="48%">
+                <stop offset="0%" stop-color="#D49B54" stop-opacity="0.42"/>
+                <stop offset="100%" stop-color="#0A0807" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="640" height="800" fill="url(#fbWood)"/>
+            <rect width="640" height="800" fill="url(#fbGlow)"/>
+            <g stroke="#D49B54" stroke-opacity="0.22" stroke-width="1.2">
+              <line x1="90" y1="80" x2="90" y2="720"/>
+              <line x1="130" y1="80" x2="130" y2="720"/>
+              <line x1="170" y1="80" x2="170" y2="720"/>
+              <line x1="210" y1="80" x2="210" y2="720"/>
+              <line x1="430" y1="80" x2="430" y2="720"/>
+              <line x1="470" y1="80" x2="470" y2="720"/>
+              <line x1="510" y1="80" x2="510" y2="720"/>
+              <line x1="550" y1="80" x2="550" y2="720"/>
+            </g>
+            <rect x="230" y="140" width="180" height="480" fill="none" stroke="#E8C088" stroke-opacity="0.45" stroke-width="1.5"/>
+            <rect x="120" y="470" width="400" height="24" fill="#2A1F17" stroke="#D49B54" stroke-opacity="0.35"/>
+            <rect x="100" y="530" width="440" height="28" fill="#1F1711" stroke="#D49B54" stroke-opacity="0.25"/>
+            <ellipse cx="320" cy="445" rx="68" ry="18" fill="#D49B54" fill-opacity="0.18"/>
+          </svg>
+        </div>
+        <div class="hero-visual-overlay"></div>
+        <div class="hero-visual-caption">
+          <div>
+            <div class="label">SIGNATURE SERIES · KISO-M</div>
+            <div class="title">台灣阿里山紅檜 × 炭化雪松嵌入式雙效艙</div>
+          </div>
+          <span class="inquiry-pill">BY INQUIRY ONLY</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ========================================================================
+       SECTION 2: DUAL-MODE THERMAL & CHROMOTHERAPY SIMULATOR
+       ======================================================================== -->
+  <section class="section" id="simulator">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">01 / DUAL-FUSION THERMAL ARCHITECTURE</span>
+        <h2 class="section-title">一座艙體，兩種截然不同的熱療哲學。</h2>
+        <p class="section-lead">
+          打破傳統單一熱源限制。切換下方熱療模式與醫療級色光天幕，即時預覽艙內溫度、相對濕度、紅外線波段與微蒸氣擴散動態。
+        </p>
+      </div>
+
+      <div class="simulator-shell reveal">
+        <!-- Left: Interactive Cabin Cross-Section Viewport -->
+        <div class="cabin-viewport" id="cabinViewport">
+          <div class="cabin-glow-layer" id="cabinGlowLayer"></div>
+          <canvas class="cabin-steam-canvas" id="cabinSteamCanvas" aria-hidden="true"></canvas>
+
+          <div class="cabin-hud-top">
+            <div class="hud-tag">
+              <span class="hud-dot" id="hudDot"></span>
+              <span id="hudModeLabel">DUAL-FUSION · 雙效協同循環</span>
+            </div>
+            <div class="hud-tag">
+              <span id="hudChromoLabel">2400K 琥珀暖光</span>
+            </div>
+          </div>
+
+          <svg class="cabin-svg" viewBox="0 0 720 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="森境雙效桑拿艙剖面光影模擬">
+            <defs>
+              <linearGradient id="cabinWallGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#221912"/>
+                <stop offset="100%" stop-color="#110D0A"/>
+              </linearGradient>
+              <linearGradient id="benchGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#3C2A1B"/>
+                <stop offset="50%" stop-color="#513924"/>
+                <stop offset="100%" stop-color="#2D1F14"/>
+              </linearGradient>
+              <radialGradient id="stoneHeatGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FF9B42" stop-opacity="0.9"/>
+                <stop offset="60%" stop-color="#D45B24" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#D45B24" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Outer Architectural Shell (Insulated Basalt Frame) -->
+            <rect x="70" y="34" width="580" height="350" rx="3" fill="#0B0908" stroke="#3B2E22" stroke-width="2"/>
+            <!-- Double Insulation Layer Visual -->
+            <rect x="84" y="48" width="552" height="322" fill="url(#cabinWallGrad)" stroke="#D49B54" stroke-opacity="0.22" stroke-width="1"/>
+
+            <!-- Vertical Hinoki Timber Slats -->
+            <g id="cabinSlats" stroke="#6E4E31" stroke-opacity="0.36" stroke-width="1.2">
+              <line x1="120" y1="50" x2="120" y2="368"/>
+              <line x1="156" y1="50" x2="156" y2="368"/>
+              <line x1="192" y1="50" x2="192" y2="368"/>
+              <line x1="228" y1="50" x2="228" y2="368"/>
+              <line x1="264" y1="50" x2="264" y2="368"/>
+              <line x1="300" y1="50" x2="300" y2="368"/>
+              <line x1="336" y1="50" x2="336" y2="368"/>
+              <line x1="372" y1="50" x2="372" y2="368"/>
+              <line x1="408" y1="50" x2="408" y2="368"/>
+              <line x1="444" y1="50" x2="444" y2="368"/>
+              <line x1="480" y1="50" x2="480" y2="368"/>
+              <line x1="516" y1="50" x2="516" y2="368"/>
+              <line x1="552" y1="50" x2="552" y2="368"/>
+              <line x1="588" y1="50" x2="588" y2="368"/>
+            </g>
+
+            <!-- Chromotherapy Ceiling Cove Light Strip -->
+            <rect id="chromoCeilingBar" x="114" y="58" width="492" height="6" rx="3" fill="#D49B54" opacity="0.92"/>
+            <rect id="chromoBackStrip" x="280" y="216" width="320" height="4" rx="2" fill="#D49B54" opacity="0.72"/>
+
+            <!-- Full-Spectrum Carbon Far-Infrared Panels (Left & Back) -->
+            <g id="irPanelsGroup" opacity="0.9">
+              <rect x="96" y="128" width="10" height="175" rx="2" fill="#2A160B" stroke="#E07A38" stroke-width="1"/>
+              <rect x="300" y="110" width="275" height="92" rx="2" fill="#1D120D" stroke="#D4743B" stroke-opacity="0.65" stroke-width="1"/>
+              <line x1="320" y1="130" x2="555" y2="130" stroke="#E07A38" stroke-opacity="0.45" stroke-dasharray="4 6"/>
+              <line x1="320" y1="155" x2="555" y2="155" stroke="#E07A38" stroke-opacity="0.45" stroke-dasharray="4 6"/>
+              <line x1="320" y1="180" x2="555" y2="180" stroke="#E07A38" stroke-opacity="0.45" stroke-dasharray="4 6"/>
+            </g>
+
+            <!-- Two-Tier Ergonomic Floating Benches -->
+            <rect x="274" y="226" width="340" height="18" rx="2" fill="url(#benchGrad)" stroke="#D49B54" stroke-opacity="0.35"/>
+            <rect x="250" y="294" width="364" height="20" rx="2" fill="url(#benchGrad)" stroke="#D49B54" stroke-opacity="0.28"/>
+
+            <!-- Finnish Volcanic Olivine Stone Heater (Left Side) -->
+            <g id="stoneHeaterGroup">
+              <ellipse id="stoneHeatAura" cx="170" cy="245" rx="68" ry="52" fill="url(#stoneHeatGrad)" opacity="0.85"/>
+              <rect x="136" y="255" width="68" height="106" rx="3" fill="#181615" stroke="#5A5047" stroke-width="1.4"/>
+              <!-- Heated Olivine Stones -->
+              <g id="olivineStones">
+                <ellipse cx="154" cy="252" rx="12" ry="7" fill="#3B3531" stroke="#E07A38" stroke-opacity="0.6"/>
+                <ellipse cx="172" cy="249" rx="14" ry="8" fill="#4A403A" stroke="#FF9B42" stroke-opacity="0.8"/>
+                <ellipse cx="188" cy="253" rx="11" ry="7" fill="#322D2A" stroke="#E07A38" stroke-opacity="0.65"/>
+                <ellipse cx="162" cy="243" rx="11" ry="6" fill="#4E433C" stroke="#FFB163" stroke-opacity="0.75"/>
+                <ellipse cx="179" cy="242" rx="10" ry="6" fill="#3A332F" stroke="#E07A38" stroke-opacity="0.7"/>
+              </g>
+            </g>
+
+            <!-- Frameless Low-Iron Architectural Glass Door Outline -->
+            <rect x="598" y="64" width="30" height="304" fill="rgba(255,255,255,0.02)" stroke="#867B6E" stroke-opacity="0.35"/>
+            <!-- Brushed Champagne Copper Handle -->
+            <rect x="608" y="190" width="4" height="58" rx="2" fill="#D49B54"/>
+
+            <!-- Engineering Floor Base Drain & Silent Air Intake -->
+            <rect x="84" y="366" width="552" height="4" fill="#2A221B"/>
+            <text x="108" y="356" fill="#867B6E" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1.5">AIR INTAKE &lt;28dB</text>
+          </svg>
+
+          <div class="cabin-telemetry-bar">
+            <div class="telemetry-cell">
+              <div class="telemetry-label">CORE TEMP</div>
+              <div class="telemetry-value" id="telTemp">65°C</div>
+            </div>
+            <div class="telemetry-cell">
+              <div class="telemetry-label">HUMIDITY</div>
+              <div class="telemetry-value" id="telHumidity">35% RH</div>
+            </div>
+            <div class="telemetry-cell">
+              <div class="telemetry-label">IR SPECTRUM</div>
+              <div class="telemetry-value" id="telWave">6–14 μm</div>
+            </div>
+            <div class="telemetry-cell">
+              <div class="telemetry-label">PREHEAT</div>
+              <div class="telemetry-value" id="telWarmup">12 min</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Control Deck -->
+        <div class="simulator-controls">
+          <div>
+            <div class="control-block-title">STEP 01 · 切換熱療運作核心</div>
+            <div class="mode-cards" role="tablist" aria-label="熱療模式選擇">
+              <button class="mode-btn is-active" type="button" data-sim-mode="dual">
+                <div>
+                  <div class="mode-btn-title">雙效融合循環（Dual-Fusion）</div>
+                  <div class="mode-btn-desc">遠紅外線先行溫潤深層筋膜，接續低壓微蒸氣釋放檜木芬多精，適合日常夜間舒壓。</div>
+                </div>
+                <span class="mode-btn-badge">65°C / 35%</span>
+              </button>
+
+              <button class="mode-btn" type="button" data-sim-mode="steam">
+                <div>
+                  <div class="mode-btn-title">芬蘭火山石蒸浴（Finnish Löyly）</div>
+                  <div class="mode-btn-desc">高蓄熱橄欖石搭配芳香原木水杓淋蒸，瞬間產生細緻熱對流與高階心肺排汗。</div>
+                </div>
+                <span class="mode-btn-badge">88°C / 42%</span>
+              </button>
+
+              <button class="mode-btn" type="button" data-sim-mode="ir">
+                <div>
+                  <div class="mode-btn-title">全光譜遠紅外線（Full-Spectrum IR）</div>
+                  <div class="mode-btn-desc">12 分鐘極速升溫，無高溫悶熱壓迫感，同時可閱讀或冥想，高齡與女性屋主最愛。</div>
+                </div>
+                <span class="mode-btn-badge">52°C / 15%</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="control-block-title">STEP 02 · 醫療級色光天幕氛圍</div>
+            <div class="chromo-grid" role="group" aria-label="色光療法氛圍">
+              <button class="chromo-btn is-active" type="button" data-chromo="amber">
+                <span class="chromo-swatch" style="background:#D49B54; box-shadow: 0 0 12px #D49B54;"></span>
+                <span class="chromo-meta">
+                  <strong>琥珀暖光</strong>
+                  <span>2400K · 褪黑激素分泌</span>
+                </span>
+              </button>
+              <button class="chromo-btn" type="button" data-chromo="emerald">
+                <span class="chromo-swatch" style="background:#4E9F76; box-shadow: 0 0 12px #4E9F76;"></span>
+                <span class="chromo-meta">
+                  <strong>森苔翠綠</strong>
+                  <span>530nm · 自律神經平衡</span>
+                </span>
+              </button>
+              <button class="chromo-btn" type="button" data-chromo="cobalt">
+                <span class="chromo-swatch" style="background:#5A86C8; box-shadow: 0 0 12px #5A86C8;"></span>
+                <span class="chromo-meta">
+                  <strong>深海靜藍</strong>
+                  <span>470nm · 降壓深層助眠</span>
+                </span>
+              </button>
+              <button class="chromo-btn" type="button" data-chromo="lunar">
+                <span class="chromo-swatch" style="background:#E6E1D8; box-shadow: 0 0 12px #E6E1D8;"></span>
+                <span class="chromo-meta">
+                  <strong>極簡月白</strong>
+                  <span>4200K · 晨間喚醒淨化</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sim-insight-box" id="simInsightText">
+            <strong>建築師評註：</strong>雙效融合模式將濕度精準鎖定在 35% RH 舒適區間，搭配 2400K 間接燈帶反射於紅檜直紋牆面，能在睡前 60 分鐘有效降低皮質醇，且不致於對現代宅邸浴室石材造成過多冷凝負荷。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ========================================================================
+       SECTION 3: FOUR INDOOR ARCHITECTURAL SERIES (BY INQUIRY ONLY)
+       ======================================================================== -->
+  <section class="section" id="series">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">02 / INDOOR BESPOKE COLLECTION</span>
+        <h2 class="section-title">為私宅空間精算的四個建築級距。</h2>
+        <p class="section-lead">
+          全系列採 <strong>By Inquiry Only（一對一專案估價）</strong>。無論是單人更衣室轉角的留白，抑或百坪別墅的雙人湯屋，皆能依結構圖面精密嵌裝。
+        </p>
+      </div>
+
+      <div class="series-grid">
+        <!-- KISO-S -->
+        <article class="tier-card reveal">
+          <div class="tier-media media-frame">
+            <span class="tier-code-badge">KISO-S · 獨處靜謐</span>
+            <img
+              src="https://images.pexels.com/photos/23330922/pexels-photo-23330922/free-photo-of-high-angle-view-of-a-sauna.jpeg?auto=compress&cs=tinysrgb&w=1000"
+              alt="KISO-S 單人靜謐室內桑拿艙"
+              loading="lazy"
+              onerror="handleMediaFallback(this)"
+            />
+            <svg class="media-fallback" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice">
+              <rect width="600" height="320" fill="#16110D"/>
+              <rect x="190" y="30" width="220" height="260" fill="#211812" stroke="#D49B54" stroke-opacity="0.35"/>
+              <rect x="220" y="185" width="160" height="16" fill="#483322"/>
+            </svg>
+          </div>
+          <div class="tier-body">
+            <div class="tier-header">
+              <h3 class="tier-name">KISO-S 獨處靜謐艙</h3>
+              <span class="tier-inquiry-label">BY INQUIRY ONLY</span>
+            </div>
+            <p class="tier-desc">
+              僅需不到一坪角落即可成立的個人熱療聖殿，可完美嵌入都會小豪宅主浴乾濕分離區或私人書房更衣間。
+            </p>
+            <div class="tier-specs">
+              <div class="tier-spec-row"><span>標準尺度 (W×D×H)</span><strong>95 × 105 × 205 cm</strong></div>
+              <div class="tier-spec-row"><span>建議容納</span><strong>1 人專屬</strong></div>
+              <div class="tier-spec-row"><span>電力需求</span><strong>110V 20A / 220V 20A</strong></div>
+              <div class="tier-spec-row"><span>電梯進場</span><strong>單片模組 &le; 78 cm</strong></div>
+            </div>
+            <div class="tier-footer">
+              <span class="mono" style="font-size:0.74rem; color:var(--text-muted);">支援客製縮放 ±10cm</span>
+              <button class="btn btn-outline" type="button" onclick="selectTierIntoConfigurator('S')">帶入訂製配置</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- KISO-M -->
+        <article class="tier-card reveal">
+          <div class="tier-media media-frame">
+            <span class="tier-code-badge">KISO-M · 雙人典藏</span>
+            <img
+              src="https://images.pexels.com/photos/32504769/pexels-photo-32504769/free-photo-of-modern-sauna-heater-with-steaming-stones.jpeg?auto=compress&cs=tinysrgb&w=1000"
+              alt="KISO-M 雙人典藏石蒸與遠紅外線桑拿"
+              loading="lazy"
+              onerror="handleMediaFallback(this)"
+            />
+            <svg class="media-fallback" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice">
+              <rect width="600" height="320" fill="#17120E"/>
+              <rect x="130" y="30" width="340" height="260" fill="#231912" stroke="#D49B54" stroke-opacity="0.4"/>
+              <rect x="160" y="175" width="280" height="18" fill="#4E3825"/>
+              <circle cx="210" cy="220" r="24" fill="#D49B54" fill-opacity="0.24"/>
+            </svg>
+          </div>
+          <div class="tier-body">
+            <div class="tier-header">
+              <h3 class="tier-name">KISO-M 雙人典藏艙</h3>
+              <span class="tier-inquiry-label">MOST REQUESTED</span>
+            </div>
+            <p class="tier-desc">
+              台北大安、台中七期高階宅邸最受歡迎比例。雙層寬幅浮空臥榻結合正立面低鐵落地灰玻，展現建築通透景深。
+            </p>
+            <div class="tier-specs">
+              <div class="tier-spec-row"><span>標準尺度 (W×D×H)</span><strong>150 × 120 × 210 cm</strong></div>
+              <div class="tier-spec-row"><span>建議容納</span><strong>2 人並坐或單人平躺</strong></div>
+              <div class="tier-spec-row"><span>電力需求</span><strong>220V 單相 30A 專線</strong></div>
+              <div class="tier-spec-row"><span>熱療配置</span><strong>芬蘭石蒸 ＋ 遠紅外線雙效</strong></div>
+            </div>
+            <div class="tier-footer">
+              <span class="mono" style="font-size:0.74rem; color:var(--text-muted);">旗艦展間實機展示中</span>
+              <button class="btn btn-outline" type="button" onclick="selectTierIntoConfigurator('M')">帶入訂製配置</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- KISO-L -->
+        <article class="tier-card reveal">
+          <div class="tier-media media-frame">
+            <span class="tier-code-badge">KISO-L · 家族沙龍</span>
+            <img
+              src="https://images.pexels.com/photos/39237331/pexels-photo-39237331/free-photo-of-modern-wooden-sauna-interior-design.jpeg?auto=compress&cs=tinysrgb&w=1000"
+              alt="KISO-L 家族沙龍級桑拿室"
+              loading="lazy"
+              onerror="handleMediaFallback(this)"
+            />
+            <svg class="media-fallback" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice">
+              <rect width="600" height="320" fill="#15110D"/>
+              <rect x="90" y="25" width="420" height="270" fill="#211811" stroke="#D49B54" stroke-opacity="0.35"/>
+              <rect x="120" y="160" width="360" height="18" fill="#523A26"/>
+              <rect x="120" y="210" width="360" height="18" fill="#3D2B1C"/>
+            </svg>
+          </div>
+          <div class="tier-body">
+            <div class="tier-header">
+              <h3 class="tier-name">KISO-L 家族沙龍艙</h3>
+              <span class="tier-inquiry-label">BY INQUIRY ONLY</span>
+            </div>
+            <p class="tier-desc">
+              L 型雙向人體工學長椅設計，預留喜馬拉雅鹽晶發光牆與耐高溫隱藏聲學系統，將居家健身房升級為私人療癒沙龍。
+            </p>
+            <div class="tier-specs">
+              <div class="tier-spec-row"><span>標準尺度 (W×D×H)</span><strong>200 × 150 × 215 cm</strong></div>
+              <div class="tier-spec-row"><span>建議容納</span><strong>3 – 4 人（雙人可同時平躺）</strong></div>
+              <div class="tier-spec-row"><span>電力需求</span><strong>220V 單相 40A 專線</strong></div>
+              <div class="tier-spec-row"><span>建築整合</span><strong>支援牆內全嵌齊平收邊</strong></div>
+            </div>
+            <div class="tier-footer">
+              <span class="mono" style="font-size:0.74rem; color:var(--text-muted);">含工程端機電預留圖支援</span>
+              <button class="btn btn-outline" type="button" onclick="selectTierIntoConfigurator('L')">帶入訂製配置</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- KISO-BESPOKE -->
+        <article class="tier-card reveal">
+          <div class="tier-media media-frame">
+            <span class="tier-code-badge">KISO-BESPOKE · 建築全訂製</span>
+            <img
+              src="https://images.pexels.com/photos/13722861/pexels-photo-13722861.jpeg?auto=compress&cs=tinysrgb&w=1000"
+              alt="KISO-BESPOKE 私人會所與別墅全訂製建築空間"
+              loading="lazy"
+              onerror="handleMediaFallback(this)"
+            />
+            <svg class="media-fallback" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice">
+              <rect width="600" height="320" fill="#12100E"/>
+              <polygon points="80,280 180,50 480,50 540,280" fill="#1E1712" stroke="#D49B54" stroke-opacity="0.4"/>
+              <line x1="200" y1="180" x2="460" y2="180" stroke="#D49B54" stroke-opacity="0.5" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="tier-body">
+            <div class="tier-header">
+              <h3 class="tier-name">KISO-BESPOKE 建築全訂製</h3>
+              <span class="tier-inquiry-label">ARCHITECTURAL COLLAB</span>
+            </div>
+            <p class="tier-desc">
+              與建築師、室內設計事務所深度協作。無論斜屋頂閣樓、梯下畸零角、別墅獨立湯屋或企業招待所，提供全案機電與 CAD 立面圖整合。
+            </p>
+            <div class="tier-specs">
+              <div class="tier-spec-row"><span>空間尺度</span><strong>依建築現場圖面精密丈量</strong></div>
+              <div class="tier-spec-row"><span>建議容納</span><strong>4 – 8 人以上私人會所規格</strong></div>
+              <div class="tier-spec-row"><span>電力規劃</span><strong>單相 220V 或 三相 220V/380V</strong></div>
+              <div class="tier-spec-row"><span>協作交付</span><strong>CAD / BIM 機電給排水圖說</strong></div>
+            </div>
+            <div class="tier-footer">
+              <span class="mono" style="font-size:0.74rem; color:var(--text-muted);">專屬建築顧問全程監造</span>
+              <button class="btn btn-outline" type="button" onclick="selectTierIntoConfigurator('BESPOKE')">帶入訂製配置</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ========================================================================
+       SECTION 4: TAIWAN HIGH-RISE ARCHITECTURAL ENGINEERING
+       ======================================================================== -->
+  <section class="section" id="engineering">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">03 / TAIWAN RESIDENTIAL ENGINEERING</span>
+        <h2 class="section-title">專為台灣高樓豪宅與濕熱氣候調校的隱形工程。</h2>
+        <p class="section-lead">
+          真正的高定室內桑拿，看不見的結構才是關鍵。點擊工程圖解上的節點或右側項目，檢視我們如何克服高樓搬運、潮濕氣密與全室空調干擾問題。
+        </p>
+      </div>
+
+      <div class="engineering-grid reveal">
+        <div class="blueprint-box">
+          <div class="blueprint-grid-bg"></div>
+          <div class="blueprint-stage">
+            <svg viewBox="0 0 600 412" width="100%" height="100%" aria-label="台灣高樓室內桑拿建築剖面結構圖">
+              <!-- Outer Concrete / Plaster Wall -->
+              <rect x="40" y="34" width="520" height="344" fill="none" stroke="#4D4339" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <text x="54" y="24" fill="#867B6E" font-family="JetBrains Mono, monospace" font-size="10">EXISTING LUXURY BATHROOM SHELL (RC WALL)</text>
+
+              <!-- Modular Sauna Structure -->
+              <rect x="92" y="66" width="416" height="284" fill="#14100C" stroke="#D49B54" stroke-opacity="0.55" stroke-width="1.5"/>
+              <!-- Vapor Barrier & Rockwool Insulation -->
+              <rect x="104" y="78" width="392" height="260" fill="none" stroke="#C5A059" stroke-dasharray="3 3" stroke-opacity="0.55"/>
+
+              <!-- Airflow & Heat Exchange Ducting -->
+              <path d="M 160 66 L 160 44 L 460 44 L 460 66" fill="none" stroke="#6E9A84" stroke-width="2" stroke-dasharray="5 3"/>
+              <circle cx="310" cy="44" r="10" fill="#14100C" stroke="#6E9A84" stroke-width="1.5"/>
+
+              <!-- Electrical SSR Panel -->
+              <rect x="514" y="128" width="26" height="62" fill="#1E1813" stroke="#D49B54" stroke-width="1.2"/>
+              <line x1="508" y1="158" x2="514" y2="158" stroke="#D49B54" stroke-width="1.5"/>
+
+              <!-- Timber Interior & Modular Split Lines -->
+              <line x1="230" y1="78" x2="230" y2="338" stroke="#D49B54" stroke-opacity="0.22" stroke-dasharray="4 4"/>
+              <line x1="368" y1="78" x2="368" y2="338" stroke="#D49B54" stroke-opacity="0.22" stroke-dasharray="4 4"/>
+              <rect x="260" y="218" width="218" height="16" fill="#463120" stroke="#D49B54" stroke-opacity="0.4"/>
+              <rect x="240" y="274" width="238" height="18" fill="#372619" stroke="#D49B54" stroke-opacity="0.3"/>
+
+              <!-- Dimension Lines -->
+              <line x1="92" y1="368" x2="230" y2="368" stroke="#867B6E" stroke-width="1"/>
+              <text x="122" y="384" fill="#BEB4A7" font-family="JetBrains Mono, monospace" font-size="10">MODULE &le; 85cm</text>
+            </svg>
+
+            <button class="hotspot-btn is-active" type="button" style="left: 38%; top: 55%;" data-eng="0" aria-label="節點 01 電梯模組進場">01</button>
+            <button class="hotspot-btn" type="button" style="left: 17%; top: 34%;" data-eng="1" aria-label="節點 02 氣密防潮層">02</button>
+            <button class="hotspot-btn" type="button" style="left: 88%; top: 38%;" data-eng="2" aria-label="節點 03 台電專線調校">03</button>
+            <button class="hotspot-btn" type="button" style="left: 52%; top: 11%;" data-eng="3" aria-label="節點 04 靜音熱交換">04</button>
+          </div>
+          <div style="position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center; padding-top:14px; border-top:1px solid rgba(255,255,255,0.06); font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted);">
+            <span>BLUEPRINT REV 4.2 · TAIWAN RC HIGH-RISE SPEC</span>
+            <span style="color:var(--accent-amber-soft);">CLICK HOTSPOTS 01–04</span>
+          </div>
+        </div>
+
+        <div class="engineering-accordion" id="engAccordion">
+          <div class="eng-card is-active" data-eng="0">
+            <div class="eng-card-head">
+              <div><span class="eng-num">01</span><span class="eng-title">高樓電梯模組化無塵榫接</span></div>
+              <span class="eng-metric">&le; 85 cm / 48hr</span>
+            </div>
+            <p class="eng-body">
+              台灣高樓宅邸無須破壞門框或吊車進場。所有牆板、頂蓋與玻璃均以 85 cm 以下高精度預製單元進入客貨梯，現場採用隱藏式公母榫與抗熱膨脹不鏽鋼件乾式組裝，零木屑粉塵，不傷已完工的進口石材與木地板。
+            </p>
+          </div>
+
+          <div class="eng-card" data-eng="1">
+            <div class="eng-card-head">
+              <div><span class="eng-num">02</span><span class="eng-title">醫療級氣密防潮與斷熱隔絕</span></div>
+              <span class="eng-metric">R-14 INSULATED</span>
+            </div>
+            <p class="eng-body">
+              內建 50mm 高密度防火岩棉＋歐規鋁箔雙面氣密膜，將 95°C 高熱與水氣完全鎖定於艙體內層。即使艙外緊鄰豪宅衣帽間或實木壁板，外牆表面仍維持接近室溫，徹底杜絕壁癌與裝潢受潮風險。
+            </p>
+          </div>
+
+          <div class="eng-card" data-eng="2">
+            <div class="eng-card-head">
+              <div><span class="eng-num">03</span><span class="eng-title">專為台電 220V / 110V 系統調校</span></div>
+              <span class="eng-metric">BSMI / UL DUAL CUTOFF</span>
+            </div>
+            <p class="eng-body">
+              針對台灣 60Hz 單相三線配電打造智慧負載平衡控制盒（支援 110V 輕量款至 220V 40A 雙效款），內建 SSR 無聲固態調功器與獨立機械式 110°C 過溫硬體斷電雙重防護，夜間啟動無電磁雜音。
+            </p>
+          </div>
+
+          <div class="eng-card" data-eng="3">
+            <div class="eng-card-head">
+              <div><span class="eng-num">04</span><span class="eng-title">圖書館級靜音熱交換導流</span></div>
+              <span class="eng-metric">&lt; 28 dB SILENT</span>
+            </div>
+            <p class="eng-body">
+              採用底部微正壓進氣與頂部隱形緩衝排風路徑，可在不鑿穿大樓外牆的前提下完成富氧循環，將餘熱平緩導向浴室原有抽風系統，維持全室空調與新風主機的負壓平衡。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ========================================================================
+       SECTION 5: RARE TIMBERS & TACTILE MATERIALS
+       ======================================================================== -->
+  <section class="section" id="materials">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">04 / SENSORY TIMBER CURATION</span>
+        <h2 class="section-title">以建築級無節實木，承載高溫下的嗅覺記憶。</h2>
+        <p class="section-lead">
+          我們嚴選三款通過含水率 8%–10% 低溫窯乾處理、無化學漆料塗裝的天然實木，確保在 90°C 高溫與微蒸氣環境下不釋放甲醛、不溢脂燙膚。
+        </p>
+      </div>
+
+      <div class="materials-grid">
+        <article class="material-card reveal">
+          <div class="material-swatch" style="background: linear-gradient(135deg, #5C3D25 0%, #3E2818 100%);">
+            <svg class="material-grain-svg" viewBox="0 0 400 185" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="hinokiG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#7B5232"/>
+                  <stop offset="50%" stop-color="#5B3A21"/>
+                  <stop offset="100%" stop-color="#3E2716"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="185" fill="url(#hinokiG)"/>
+              <g stroke="#9F7048" stroke-opacity="0.35" fill="none" stroke-width="1.4">
+                <path d="M0,22 Q120,16 240,25 T400,20"/>
+                <path d="M0,48 Q140,42 260,52 T400,45"/>
+                <path d="M0,76 Q110,70 220,78 T400,72"/>
+                <path d="M0,104 Q150,98 280,108 T400,102"/>
+                <path d="M0,134 Q130,128 240,136 T400,130"/>
+                <path d="M0,162 Q120,156 260,164 T400,158"/>
+              </g>
+            </svg>
+            <span class="material-origin-tag">TAIWAN · 台灣合法疏伐珍藏</span>
+          </div>
+          <div class="material-body">
+            <div>
+              <h3 class="material-name">台灣阿里山紅檜</h3>
+              <div class="material-en">Chamaecyparis formosensis</div>
+              <p class="material-desc">
+                台灣高山雲霧帶特有的珍稀樹種，木質細密呈淡玫瑰金褐。遇熱蒸氣後散發高濃度檜木醇（Hinokitiol）與濃郁芬多精，具有極佳天然抑菌與定神效果。
+              </p>
+            </div>
+            <div class="material-props">
+              <span>香氣：深邃森林檜韻</span>
+              <span>導熱率：極低溫潤</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="material-card reveal">
+          <div class="material-swatch" style="background: linear-gradient(135deg, #2D2017 0%, #16100C 100%);">
+            <svg class="material-grain-svg" viewBox="0 0 400 185" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="thermoG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#3B291D"/>
+                  <stop offset="50%" stop-color="#261A12"/>
+                  <stop offset="100%" stop-color="#17100B"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="185" fill="url(#thermoG)"/>
+              <g stroke="#6A4A33" stroke-opacity="0.38" fill="none" stroke-width="1.3">
+                <path d="M0,28 Q160,22 280,30 T400,26"/>
+                <path d="M0,62 Q120,56 260,64 T400,60"/>
+                <path d="M0,96 Q150,90 290,98 T400,94"/>
+                <path d="M0,130 Q110,124 230,132 T400,128"/>
+                <path d="M0,164 Q140,158 270,166 T400,162"/>
+              </g>
+            </svg>
+            <span class="material-origin-tag">NORDIC · 215°C 無氧熱改質</span>
+          </div>
+          <div class="material-body">
+            <div>
+              <h3 class="material-name">北歐炭化赤楊</h3>
+              <div class="material-en">Finnish Thermowood Alder</div>
+              <p class="material-desc">
+                源自芬蘭永續林區，經 215°C 高溫無氧蒸氣熱改質工藝，將木質半纖維素碳化結晶。抗濕膨脹率提升 60%，呈現沉穩深焦糖黑胡桃質感，極適合作為高對比暗夜空間語彙。
+              </p>
+            </div>
+            <div class="material-props">
+              <span>香氣：淡雅烘焙煙燻木</span>
+              <span>抗濕變形：頂級</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="material-card reveal">
+          <div class="material-swatch" style="background: linear-gradient(135deg, #7A634C 0%, #524131 100%);">
+            <svg class="material-grain-svg" viewBox="0 0 400 185" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="hemG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#9A7E62"/>
+                  <stop offset="50%" stop-color="#765F48"/>
+                  <stop offset="100%" stop-color="#534232"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="185" fill="url(#hemG)"/>
+              <g stroke="#C6A989" stroke-opacity="0.32" fill="none" stroke-width="1.2">
+                <line x1="0" y1="24" x2="400" y2="24"/>
+                <line x1="0" y1="52" x2="400" y2="52"/>
+                <line x1="0" y1="80" x2="400" y2="80"/>
+                <line x1="0" y1="108" x2="400" y2="108"/>
+                <line x1="0" y1="136" x2="400" y2="136"/>
+                <line x1="0" y1="164" x2="400" y2="164"/>
+              </g>
+            </svg>
+            <span class="material-origin-tag">CANADA · Clear Vertical Grain</span>
+          </div>
+          <div class="material-body">
+            <div>
+              <h3 class="material-name">加拿大無節鐵杉</h3>
+              <div class="material-en">Clear Western Hemlock</div>
+              <p class="material-desc">
+                嚴選頂規 A+ 級直紋無木節（Knot-free）材心，完全不含刺激性樹脂。紋理如絲綢般均勻筆直、觸感絲滑涼爽，深受侘寂風與現代極簡住宅設計師指定。
+              </p>
+            </div>
+            <div class="material-props">
+              <span>香氣：極淡純淨木質氣息</span>
+              <span>觸感：零樹脂不燙膚</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ========================================================================
+       SECTION 6: BESPOKE SAUNA CONFIGURATOR (BY INQUIRY ONLY)
+       ======================================================================== -->
+  <section class="section" id="configurator">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">05 / BESPOKE ATELIER CONFIGURATOR</span>
+        <h2 class="section-title">打造您的專屬私宅熱療建築規格書。</h2>
+        <p class="section-lead">
+          自由選配級距、木種、熱療核心與五金細節。系統將即時生成您的專屬配置代碼與機電建議，並可一鍵帶入私人顧問預約表單。
+        </p>
+      </div>
+
+      <div class="configurator-layout reveal">
+        <!-- Left Configurator Steps -->
+        <div class="config-steps">
+          <!-- Step 1: Size Tier -->
+          <div class="config-group">
+            <div class="config-group-head">
+              <h3 class="config-group-title">01. 選擇空間級距代碼</h3>
+              <span class="config-step-num">TIER CODE</span>
+            </div>
+            <div class="option-grid-2" data-cfg-group="tier">
+              <button class="cfg-option" type="button" data-value="S">
+                <div class="cfg-option-title"><span>KISO-S 獨處靜謐</span><span class="mono" style="font-size:0.72rem;color:var(--accent-amber);">1P</span></div>
+                <div class="cfg-option-sub">95 × 105 × 205 cm｜110V/220V 20A</div>
+              </button>
+              <button class="cfg-option is-selected" type="button" data-value="M">
+                <div class="cfg-option-title"><span>KISO-M 雙人典藏</span><span class="mono" style="font-size:0.72rem;color:var(--accent-amber);">2P</span></div>
+                <div class="cfg-option-sub">150 × 120 × 210 cm｜220V 30A</div>
+              </button>
+              <button class="cfg-option" type="button" data-value="L">
+                <div class="cfg-option-title"><span>KISO-L 家族沙龍</span><span class="mono" style="font-size:0.72rem;color:var(--accent-amber);">3–4P</span></div>
+                <div class="cfg-option-sub">200 × 150 × 215 cm｜220V 40A</div>
+              </button>
+              <button class="cfg-option" type="button" data-value="BESPOKE">
+                <div class="cfg-option-title"><span>KISO-BESPOKE 全訂製</span><span class="mono" style="font-size:0.72rem;color:var(--accent-amber);">CUSTOM</span></div>
+                <div class="cfg-option-sub">依現場圖面丈量｜單相或三相 220V</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Timber -->
+          <div class="config-group">
+            <div class="config-group-head">
+              <h3 class="config-group-title">02. 嚴選內裝珍稀木種</h3>
+              <span class="config-step-num">TIMBER FINISH</span>
+            </div>
+            <div class="option-grid-3" data-cfg-group="timber">
+              <button class="cfg-option is-selected" type="button" data-value="HINOKI">
+                <div class="cfg-option-title">
+                  <span>台灣阿里山紅檜</span>
+                  <span class="timber-chip" style="background:#7A5130;"></span>
+                </div>
+                <div class="cfg-option-sub">濃郁檜木醇・玫瑰金褐紋</div>
+              </button>
+              <button class="cfg-option" type="button" data-value="THERMO">
+                <div class="cfg-option-title">
+                  <span>北歐炭化赤楊</span>
+                  <span class="timber-chip" style="background:#312116;"></span>
+                </div>
+                <div class="cfg-option-sub">215°C 熱改質・深焦糖木色</div>
+              </button>
+              <button class="cfg-option" type="button" data-value="HEMLOCK">
+                <div class="cfg-option-title">
+                  <span>加拿大無節鐵杉</span>
+                  <span class="timber-chip" style="background:#9A7F63;"></span>
+                </div>
+                <div class="cfg-option-sub">極簡直紋・無樹脂絲滑觸感</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Thermal Core -->
+          <div class="config-group">
+            <div class="config-group-head">
+              <h3 class="config-group-title">03. 熱療核心系統</h3>
+              <span class="config-step-num">THERMAL CORE</span>
+            </div>
+            <div class="option-grid-3" data-cfg-group="thermal">
+              <button class="cfg-option is-selected" type="button" data-value="DUAL">
+                <div class="cfg-option-title"><span>雙效融合系統</span></div>
+                <div class="cfg-option-sub">芬蘭石蒸 ＋ 全光譜遠紅外線</div>
+              </button>
+              <button class="cfg-option" type="button" data-value="IR">
+                <div class="cfg-option-title"><span>純全光譜遠紅外線</span></div>
+                <div class="cfg-option-sub">45–65°C 溫潤深層排汗</div>
+              </button>
+              <button class="cfg-option" type="button" data-value="STEAM">
+                <div class="cfg-option-title"><span>極致芬蘭石蒸濕浴</span></div>
+                <div class="cfg-option-sub">80–95°C 火山石高溫瞬蒸</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 4: Glass & Hardware -->
+          <div class="config-group">
+            <div class="config-group-head">
+              <h3 class="config-group-title">04. 建築玻璃與五金工藝</h3>
+              <span class="config-step-num">GLAZING &amp; TRIM</span>
+            </div>
+            <div class="option-grid-2" data-cfg-group="glass">
+              <button class="cfg-option is-selected" type="button" data-value="GREY-COPPER">
+                <div class="cfg-option-title"><span>超白低鐵灰玻 × 拉絲香檳銅</span></div>
+                <div class="cfg-option-sub">10mm 強化安全玻璃・透光深邃奢華</div>
+              </button>
+              <button class="cfg-option" type="button" data-value="FLUTED-TITAN">
+                <div class="cfg-option-title"><span>霧面長虹隱私玻 × 消光黑鈦</span></div>
+                <div class="cfg-option-sub">10mm 藝術壓花玻璃・曖昧光影隱私</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 5: Add-ons -->
+          <div class="config-group">
+            <div class="config-group-head">
+              <h3 class="config-group-title">05. 高定療癒選配（可複選）</h3>
+              <span class="config-step-num">BESPOKE ADD-ONS</span>
+            </div>
+            <div class="option-grid-2" id="cfgAddons">
+              <button class="cfg-option is-selected" type="button" data-addon="AUDIO">
+                <div class="cfg-option-title"><span>耐高溫隱藏聲學系統</span></div>
+                <div class="cfg-option-sub">95°C 認證共振單元・Apple AirPlay 2</div>
+              </button>
+              <button class="cfg-option" type="button" data-addon="SALT">
+                <div class="cfg-option-title"><span>喜馬拉雅鹽晶發光背牆</span></div>
+                <div class="cfg-option-sub">48–62°C 釋放負離子・琥珀透光石材</div>
+              </button>
+              <button class="cfg-option is-selected" type="button" data-addon="SMART">
+                <div class="cfg-option-title"><span>智慧 App 遠端預熱模組</span></div>
+                <div class="cfg-option-sub">返家前遠端啟動・支援 HomeKit / KNX</div>
+              </button>
+              <button class="cfg-option" type="button" data-addon="FLUSH">
+                <div class="cfg-option-title"><span>無障礙平地板零門檻收邊</span></div>
+                <div class="cfg-option-sub">與浴室石材地坪完全齊平・高齡友善</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sticky Spec Sheet -->
+        <aside class="spec-sheet-card" aria-label="專屬訂製規格摘要">
+          <div class="spec-sheet-header">
+            <div>
+              <div class="mono" style="font-size:0.68rem; letter-spacing:0.18em; color:var(--text-muted);">CONFIGURATION SPEC SHEET</div>
+              <div class="spec-id-code" id="specCodeOutput">KISO-M-HINOKI-DUAL-COPPER</div>
+            </div>
+            <span class="inquiry-pill">BY INQUIRY ONLY</span>
+          </div>
+
+          <!-- Dynamic SVG Mini Architectural Preview -->
+          <div class="spec-preview-box">
+            <svg id="cfgPreviewSvg" viewBox="0 0 360 150" width="100%" height="145" aria-label="訂製配置即時建築預覽">
+              <rect x="8" y="8" width="344" height="134" rx="2" fill="#0B0907" stroke="#2D241C"/>
+              <!-- Timber Interior Fill -->
+              <rect id="pvTimberFill" x="28" y="20" width="214" height="110" fill="#5A3A21"/>
+              <!-- Optional Salt Wall -->
+              <rect id="pvSaltWall" x="34" y="26" width="110" height="54" fill="#E07D42" opacity="0" rx="1"/>
+              <!-- Benches -->
+              <rect x="82" y="86" width="150" height="8" fill="#2A1B10" opacity="0.85"/>
+              <rect x="72" y="106" width="160" height="9" fill="#1F140C" opacity="0.85"/>
+              <!-- Heater -->
+              <rect id="pvHeater" x="42" y="78" width="24" height="44" fill="#1C1917" stroke="#D49B54" stroke-width="1"/>
+              <!-- Glass Facade -->
+              <rect id="pvGlassPane" x="242" y="20" width="90" height="110" fill="rgba(160,175,185,0.16)" stroke="#C5A059" stroke-width="1.5"/>
+              <!-- Fluted Glass Vertical Lines (toggled by JS) -->
+              <g id="pvFlutedLines" stroke="rgba(255,255,255,0.18)" stroke-width="1" opacity="0">
+                <line x1="254" y1="22" x2="254" y2="128"/>
+                <line x1="266" y1="22" x2="266" y2="128"/>
+                <line x1="278" y1="22" x2="278" y2="128"/>
+                <line x1="290" y1="22" x2="290" y2="128"/>
+                <line x1="302" y1="22" x2="302" y2="128"/>
+                <line x1="314" y1="22" x2="314" y2="128"/>
+                <line x1="326" y1="22" x2="326" y2="128"/>
+              </g>
+              <!-- Handle -->
+              <rect id="pvHandle" x="252" y="64" width="3" height="24" rx="1.5" fill="#D49B54"/>
+              <text id="pvDimText" x="28" y="140" fill="#867B6E" font-family="JetBrains Mono, monospace" font-size="8.5">150 × 120 × 210 CM</text>
+            </svg>
+          </div>
+
+          <div class="spec-list">
+            <div class="spec-row"><span>空間級距</span><strong id="specTierName">KISO-M 雙人典藏（150×120×210cm）</strong></div>
+            <div class="spec-row"><span>內裝木種</span><strong id="specTimberName">台灣阿里山紅檜</strong></div>
+            <div class="spec-row"><span>熱療核心</span><strong id="specThermalName">雙效融合系統（石蒸＋遠紅外線）</strong></div>
+            <div class="spec-row"><span>玻璃五金</span><strong id="specGlassName">超白低鐵灰玻 × 拉絲香檳銅</strong></div>
+            <div class="spec-row"><span>台電配電建議</span><strong id="specPower" class="mono">220V 單相 30A 獨立迴路</strong></div>
+            <div class="spec-row"><span>標準工期</span><strong class="mono">現場 48 小時無塵組裝</strong></div>
+          </div>
+
+          <div class="spec-addons-tags" id="specAddonsList"></div>
+
+          <div class="spec-inquiry-note">
+            本系列採取全訂製架構與專屬建築顧問估價制（By Inquiry Only），帶入預約表單後，工程團隊將於 24 小時內提供對應空間的初步配置評估與展間實機試蒸時段。
+          </div>
+
+          <button type="button" class="btn btn-primary" id="applyConfigToBooking" style="width:100%; margin-top:20px;">
+            將此配置帶入顧問預約表單
+          </button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ========================================================================
+       SECTION 7: PRIVATE SHOWROOM & IN-HOME CONSULTATION BOOKING
+       ======================================================================== -->
+  <section class="section" id="booking">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">06 / PRIVATE CONSULTATION &amp; SHOWROOMS</span>
+        <h2 class="section-title">預約私人展間鑑賞，或專人到府丈量評估。</h2>
+        <p class="section-lead">
+          全台三座私人預約制展間皆備有雙效實機供貴賓親身體驗溫濕度與木質香氣，一次僅接待一組貴賓或設計團隊。
+        </p>
+      </div>
+
+      <div class="booking-wrapper reveal">
+        <!-- Left: Showrooms Info -->
+        <div>
+          <h3 style="font-family:var(--font-serif); font-size:1.35rem; color:var(--text-ivory);">全預約制私人展間據點</h3>
+          <p style="margin-top:8px; font-size:0.86rem; color:var(--text-stone);">
+            週二至週日 10:30 – 20:00（採完全預約制・附設貴賓專屬地下車位）
+          </p>
+
+          <div class="showroom-list">
+            <div class="showroom-item">
+              <div class="showroom-city">TAIPEI · 台北旗艦概念館</div>
+              <div class="showroom-name">大安仁愛靜謐美學館</div>
+              <div class="showroom-addr">台北市大安區仁愛路四段（鄰近仁愛圓環・展間實機：KISO-M / L）</div>
+            </div>
+            <div class="showroom-item">
+              <div class="showroom-city">TAICHUNG · 台中建築美學館</div>
+              <div class="showroom-name">七期夏綠地建築會所</div>
+              <div class="showroom-addr">台中市西屯區市政北七路（專屬設計師建材選樣庫）</div>
+            </div>
+            <div class="showroom-item">
+              <div class="showroom-city">KAOHSIUNG · 高雄私人會所</div>
+              <div class="showroom-name">農十六美術館私人招待所</div>
+              <div class="showroom-addr">高雄市鼓山區美術東二路（預約制貴賓實蒸體驗）</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Consultation Form -->
+        <form class="booking-form" id="bookingForm" novalidate>
+          <!-- Synced Configurator Banner -->
+          <div class="synced-spec-banner" id="syncedSpecBanner">
+            <div class="meta">
+              已帶入訂製配置：<strong id="formSyncedSummary">KISO-M 雙人典藏｜台灣阿里山紅檜｜雙效融合</strong>
+              <span id="formSyncedCode">SPEC ID: KISO-M-HINOKI-DUAL-COPPER</span>
+            </div>
+            <button type="button" class="btn btn-ghost" id="clearSyncedConfig" style="font-size:0.74rem; padding:6px 10px;">重設</button>
+          </div>
+
+          <div class="field-group">
+            <label>您的諮詢身分</label>
+            <div class="role-tabs" role="tablist">
+              <button type="button" class="role-tab is-active" data-role="homeowner">私人宅邸屋主</button>
+              <button type="button" class="role-tab" data-role="architect">建築師／室內設計師</button>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="bkName">貴賓姓名 *</label>
+              <input class="field-input" type="text" id="bkName" required placeholder="例如：陳先生 / 林建築師" />
+            </div>
+            <div class="field-group">
+              <label for="bkPhone">聯絡電話 / LINE 聯絡方式 *</label>
+              <input class="field-input" type="tel" id="bkPhone" required placeholder="例如：0912-345-678" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="bkType">預約服務項目</label>
+              <select class="field-input" id="bkType">
+                <option value="私人展間實機試蒸體驗">私人展間實機試蒸體驗</option>
+                <option value="預約工程團隊到府丈量評估">預約工程團隊到府丈量評估</option>
+                <option value="索取 CAD / 機電預留圖說">索取 CAD / 機電預留圖說</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="bkShowroom">指定服務據點</label>
+              <select class="field-input" id="bkShowroom">
+                <option value="台北・大安旗艦概念館">台北・大安旗艦概念館</option>
+                <option value="台中・七期建築美學館">台中・七期建築美學館</option>
+                <option value="高雄・農十六私人會所">高雄・農十六私人會所</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="bkStage" id="bkStageLabel">宅邸裝潢階段</label>
+              <select class="field-input" id="bkStage">
+                <option value="預售屋客變 / 毛胚規劃中">預售屋客變 / 毛胚規劃中</option>
+                <option value="新成屋裝潢設計階段">新成屋裝潢設計階段</option>
+                <option value="已入住成屋・尋求局部微改裝嵌入">已入住成屋・尋求局部微改裝嵌入</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="bkDate">期望鑑賞或場勘日期</label>
+              <input class="field-input" type="date" id="bkDate" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="bkNotes">補充空間尺度或需求備註（選填）</label>
+            <textarea class="field-input" id="bkNotes" rows="3" placeholder="例如：高樓層電梯尺寸、預計嵌入主浴面積、或需確認 220V 電力配置⋯"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="margin-top:6px;">
+            送出私人鑑賞預約（顧問將於 24 小時內致電確認）
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand-logo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="18" height="18" stroke="#D49B54" stroke-width="1.3"/>
+            <line x1="12" y1="6" x2="12" y2="18" stroke="#D49B54" stroke-width="1.2"/>
+          </svg>
+        </span>
+        <div>
+          <div style="font-family:var(--font-serif); color:var(--text-ivory); letter-spacing:0.14em;">森境 KISO</div>
+          <div style="font-size:0.74rem; color:var(--text-muted);">台灣頂級室內訂製雙效桑拿建築</div>
+        </div>
+      </div>
+
+      <div class="mono" style="font-size:0.72rem; letter-spacing:0.1em;">
+        TAIPEI · TAICHUNG · KAOHSIUNG｜BY APPOINTMENT ONLY
+      </div>
+
+      <div>&copy; 2026 森境 KISO THERMAL ARCHITECTURE. ALL RIGHTS RESERVED.</div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       BOOKING CONFIRMATION MODAL & TOAST
+       ======================================================================== -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="mono" style="font-size:0.7rem; letter-spacing:0.2em; color:var(--accent-amber);">RESERVATION CONFIRMED</div>
+      <h3 id="modalTitle" style="font-family:var(--font-serif); font-size:1.65rem; color:var(--text-ivory); margin-top:8px;">
+        專屬鑑賞預約申請已建立
+      </h3>
+      <p style="margin-top:10px; font-size:0.88rem; color:var(--text-stone); line-height:1.75;">
+        感謝您的預約。森境 KISO 專屬建築熱療顧問已收到您的訂製規格與場域資訊，將於 24 小時內與您聯繫確認專屬時段。
+      </p>
+
+      <div id="modalDetails" style="margin-top:20px; padding:18px; background:#0B0A08; border:1px solid var(--border-hairline); border-radius:2px; font-size:0.84rem; line-height:1.8;"></div>
+
+      <div style="margin-top:24px; display:flex; gap:12px; justify-content:flex-end; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" id="copySpecBtn">複製專屬配置代碼</button>
+        <button type="button" class="btn btn-primary" id="closeModalBtn">完成並返回頁面</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT ENGINE (STATE, CANVAS PARTICLES, SIMULATOR, CONFIGURATOR)
+       ======================================================================== -->
+  <script>
+    /* 1. Media Fallback Helper */
+    function handleMediaFallback(imgEl) {
+      const frame = imgEl.closest('.media-frame');
+      if (frame) frame.classList.add('is-fallback');
+    }
+
+    /* 2. Toast Utility */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastEl');
+      el.textContent = msg;
+      el.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('is-visible'), 3200);
+    }
+
+    /* 3. Header Scroll & Mobile Drawer */
+    const header = document.getElementById('siteHeader');
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 28);
+    }, { passive: true });
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileDrawer.classList.toggle('is-open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    document.querySelectorAll('.mobile-drawer a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        mobileDrawer.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      });
+    });
+
+    /* 4. IntersectionObserver Scroll Reveal (resilient for tall sections & anchor jumps) */
+    const revealEls = document.querySelectorAll('.reveal');
+    function revealInViewport() {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      revealEls.forEach(el => {
+        if (el.classList.contains('is-visible')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh - 20 && rect.bottom > 0) {
+          el.classList.add('is-visible');
+        }
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.01, rootMargin: '0px 0px -20px 0px' });
+      revealEls.forEach(el => observer.observe(el));
+      window.addEventListener('scroll', revealInViewport, { passive: true });
+      window.addEventListener('hashchange', () => setTimeout(revealInViewport, 80));
+      revealInViewport();
+    } else {
+      revealEls.forEach(el => el.classList.add('is-visible'));
+    }
+
+    /* 5. Hero Ambient Ember & Steam Particle Canvas */
+    (function initHeroCanvas() {
+      const canvas = document.getElementById('heroCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+      const particles = [];
+      const count = 42;
+
+      function resize() {
+        w = canvas.width = canvas.offsetWidth;
+        h = canvas.height = canvas.offsetHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * (w || 1200),
+          y: Math.random() * (h || 800),
+          r: 1 + Math.random() * 2.4,
+          vy: -0.22 - Math.random() * 0.45,
+          vx: (Math.random() - 0.5) * 0.25,
+          alpha: 0.08 + Math.random() * 0.28
+        });
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of particles) {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(p.y * 0.012) * 0.18;
+          if (p.y < -12) {
+            p.y = h + 12;
+            p.x = Math.random() * w;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(232, 192, 136, ${p.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    /* 6. Dual-Mode Thermal & Chromotherapy Simulator */
+    const SIM_MODES = {
+      dual: {
+        label: 'DUAL-FUSION · 雙效協同循環',
+        temp: 65,
+        humidity: 35,
+        wave: '6–14 μm',
+        warmup: '12 min',
+        steamDensity: 0.55,
+        stoneOpacity: 0.85,
+        irOpacity: 0.9,
+        insight: '<strong>建築師評註：</strong>雙效融合模式將濕度精準鎖定在 35% RH 舒適區間，搭配間接燈帶反射於紅檜直紋牆面，能在睡前 60 分鐘有效降低皮質醇，且不致對宅邸浴室石材造成冷凝負荷。'
+      },
+      steam: {
+        label: 'FINNISH LÖYLY · 芬蘭火山石蒸',
+        temp: 88,
+        humidity: 42,
+        wave: '對流熱輻射',
+        warmup: '22 min',
+        steamDensity: 1.0,
+        stoneOpacity: 1.0,
+        irOpacity: 0.18,
+        insight: '<strong>熱療表現：</strong>高蓄熱橄欖石爐核心達 260°C 以上，淋水瞬間產生細密柔和蒸氣浪潮，快速開啟全身汗腺並釋放高濃度天然木質精油芬多精。'
+      },
+      ir: {
+        label: 'FULL-SPECTRUM IR · 全光譜遠紅外線',
+        temp: 52,
+        humidity: 15,
+        wave: '4–14 μm',
+        warmup: '8 min',
+        steamDensity: 0.12,
+        stoneOpacity: 0.12,
+        irOpacity: 1.0,
+        insight: '<strong>居家節奏：</strong>15% 低濕度乾爽體感，無呼吸壓迫感；4–14 微米遠紅外線可穿透皮下深層暖和關節與肌群，適合每日閱讀、冥想或運動後快速恢復。'
+      }
+    };
+
+    const CHROMO_MODES = {
+      amber:   { name: '2400K 琥珀暖光', color: '#D49B54', glow: 'radial-gradient(circle at 55% 28%, rgba(212,155,84,0.34), transparent 65%)' },
+      emerald: { name: '530nm 森苔翠綠', color: '#4E9F76', glow: 'radial-gradient(circle at 55% 28%, rgba(78,159,118,0.28), transparent 65%)' },
+      cobalt:  { name: '470nm 深海靜藍', color: '#5A86C8', glow: 'radial-gradient(circle at 55% 28%, rgba(90,134,200,0.30), transparent 65%)' },
+      lunar:   { name: '4200K 極簡月白', color: '#E6E1D8', glow: 'radial-gradient(circle at 55% 28%, rgba(230,225,216,0.24), transparent 65%)' }
+    };
+
+    let currentSimMode = 'dual';
+    let currentChromo = 'amber';
+    let displayedTemp = 65;
+    let displayedHum = 35;
+
+    function animateTelemetry(targetTemp, targetHum) {
+      const startTemp = displayedTemp;
+      const startHum = displayedHum;
+      const startTime = performance.now();
+      const duration = 520;
+      const tempEl = document.getElementById('telTemp');
+      const humEl = document.getElementById('telHumidity');
+
+      function step(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const ease = 1 - Math.pow(1 - t, 3);
+        displayedTemp = Math.round(startTemp + (targetTemp - startTemp) * ease);
+        displayedHum = Math.round(startHum + (targetHum - startHum) * ease);
+        tempEl.textContent = `${displayedTemp}°C`;
+        humEl.textContent = `${displayedHum}% RH`;
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function updateSimulatorUI() {
+      const m = SIM_MODES[currentSimMode];
+      const c = CHROMO_MODES[currentChromo];
+
+      document.getElementById('hudModeLabel').textContent = m.label;
+      document.getElementById('hudChromoLabel').textContent = c.name;
+      document.getElementById('hudDot').style.background = c.color;
+      document.getElementById('hudDot').style.boxShadow = `0 0 10px ${c.color}`;
+
+      document.getElementById('telWave').textContent = m.wave;
+      document.getElementById('telWarmup').textContent = m.warmup;
+      document.getElementById('simInsightText').innerHTML = m.insight;
+
+      document.getElementById('cabinGlowLayer').style.background = c.glow;
+      document.getElementById('chromoCeilingBar').setAttribute('fill', c.color);
+      document.getElementById('chromoBackStrip').setAttribute('fill', c.color);
+      document.getElementById('stoneHeatAura').setAttribute('opacity', m.stoneOpacity);
+      document.getElementById('irPanelsGroup').setAttribute('opacity', m.irOpacity);
+
+      animateTelemetry(m.temp, m.humidity);
+    }
+
+    document.querySelectorAll('[data-sim-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-sim-mode]').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        currentSimMode = btn.dataset.simMode;
+        updateSimulatorUI();
+      });
+    });
+
+    document.querySelectorAll('[data-chromo]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-chromo]').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        currentChromo = btn.dataset.chromo;
+        updateSimulatorUI();
+      });
+    });
+
+    /* Cabin Steam Particle Canvas */
+    (function initCabinSteam() {
+      const canvas = document.getElementById('cabinSteamCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+      const puffs = [];
+
+      function resize() {
+        w = canvas.width = canvas.offsetWidth;
+        h = canvas.height = canvas.offsetHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      for (let i = 0; i < 36; i++) {
+        puffs.push({
+          x: 0.16 + Math.random() * 0.22,
+          y: 0.52 + Math.random() * 0.25,
+          r: 10 + Math.random() * 24,
+          vy: -0.0012 - Math.random() * 0.0018,
+          vx: (Math.random() - 0.35) * 0.0006,
+          life: Math.random()
+        });
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, w, h);
+        const density = SIM_MODES[currentSimMode].steamDensity;
+        for (const p of puffs) {
+          p.y += p.vy * (0.6 + density);
+          p.x += p.vx;
+          p.life += 0.006;
+          if (p.y < 0.14 || p.life > 1) {
+            p.x = 0.17 + Math.random() * 0.14;
+            p.y = 0.56 + Math.random() * 0.08;
+            p.life = 0;
+          }
+          const alpha = Math.sin(p.life * Math.PI) * 0.12 * density;
+          if (alpha > 0.004) {
+            const grad = ctx.createRadialGradient(p.x * w, p.y * h, 1, p.x * w, p.y * h, p.r);
+            grad.addColorStop(0, `rgba(245, 240, 232, ${alpha})`);
+            grad.addColorStop(1, 'rgba(245, 240, 232, 0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(render);
+      }
+      requestAnimationFrame(render);
+    })();
+
+    updateSimulatorUI();
+
+    /* 7. Engineering Hotspots & Accordion Sync */
+    function activateEngineeringNode(idx) {
+      document.querySelectorAll('.hotspot-btn').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.eng === String(idx));
+      });
+      document.querySelectorAll('.eng-card').forEach(card => {
+        card.classList.toggle('is-active', card.dataset.eng === String(idx));
+      });
+    }
+
+    document.querySelectorAll('[data-eng]').forEach(el => {
+      el.addEventListener('click', () => activateEngineeringNode(el.dataset.eng));
+    });
+
+    /* 8. Bespoke Configurator State & Sync */
+    const CFG_META = {
+      tier: {
+        S:       { label: 'KISO-S 獨處靜謐', dim: '95 × 105 × 205 CM', power: '110V 20A / 220V 20A 專線' },
+        M:       { label: 'KISO-M 雙人典藏', dim: '150 × 120 × 210 CM', power: '220V 單相 30A 獨立迴路' },
+        L:       { label: 'KISO-L 家族沙龍', dim: '200 × 150 × 215 CM', power: '220V 單相 40A 獨立迴路' },
+        BESPOKE: { label: 'KISO-BESPOKE 建築全訂製', dim: '依現場圖面精密丈量', power: '單相 220V / 三相 220V 客製配電' }
+      },
+      timber: {
+        HINOKI:  { label: '台灣阿里山紅檜', fill: '#5A3A21' },
+        THERMO:  { label: '北歐炭化赤楊', fill: '#281B12' },
+        HEMLOCK: { label: '加拿大無節鐵杉', fill: '#7B634B' }
+      },
+      thermal: {
+        DUAL:  { label: '雙效融合（石蒸＋遠紅外線）', code: 'DUAL' },
+        IR:    { label: '全光譜遠紅外線', code: 'IR' },
+        STEAM: { label: '極致芬蘭石蒸濕浴', code: 'STEAM' }
+      },
+      glass: {
+        'GREY-COPPER':  { label: '超白低鐵灰玻 × 拉絲香檳銅', code: 'COPPER', handle: '#D49B54', stroke: '#C5A059', fluted: 0 },
+        'FLUTED-TITAN': { label: '霧面長虹隱私玻 × 消光黑鈦', code: 'TITAN', handle: '#4A4845', stroke: '#55524E', fluted: 1 }
+      },
+      addons: {
+        AUDIO: '耐高溫隱藏聲學系統',
+        SALT:  '喜馬拉雅鹽晶發光背牆',
+        SMART: '智慧 App 遠端預熱模組',
+        FLUSH: '無障礙平地板收邊'
+      }
+    };
+
+    const cfgState = {
+      tier: 'M',
+      timber: 'HINOKI',
+      thermal: 'DUAL',
+      glass: 'GREY-COPPER',
+      addons: new Set(['AUDIO', 'SMART'])
+    };
+
+    function renderConfigurator() {
+      const tMeta = CFG_META.tier[cfgState.tier];
+      const wMeta = CFG_META.timber[cfgState.timber];
+      const thMeta = CFG_META.thermal[cfgState.thermal];
+      const gMeta = CFG_META.glass[cfgState.glass];
+
+      const specCode = `KISO-${cfgState.tier}-${cfgState.timber}-${thMeta.code}-${gMeta.code}`;
+      document.getElementById('specCodeOutput').textContent = specCode;
+      document.getElementById('specTierName').textContent = `${tMeta.label}（${tMeta.dim}）`;
+      document.getElementById('specTimberName').textContent = wMeta.label;
+      document.getElementById('specThermalName').textContent = thMeta.label;
+      document.getElementById('specGlassName').textContent = gMeta.label;
+      document.getElementById('specPower').textContent = tMeta.power;
+
+      // Update mini SVG preview
+      document.getElementById('pvTimberFill').setAttribute('fill', wMeta.fill);
+      document.getElementById('pvSaltWall').setAttribute('opacity', cfgState.addons.has('SALT') ? '0.68' : '0');
+      document.getElementById('pvGlassPane').setAttribute('stroke', gMeta.stroke);
+      document.getElementById('pvHandle').setAttribute('fill', gMeta.handle);
+      document.getElementById('pvFlutedLines').setAttribute('opacity', gMeta.fluted);
+      document.getElementById('pvHeater').setAttribute('opacity', cfgState.thermal === 'IR' ? '0.25' : '1');
+      document.getElementById('pvDimText').textContent = tMeta.dim;
+
+      // Render Add-on tags
+      const listEl = document.getElementById('specAddonsList');
+      listEl.innerHTML = '';
+      if (cfgState.addons.size === 0) {
+        const tag = document.createElement('span');
+        tag.className = 'addon-tag';
+        tag.style.opacity = '0.6';
+        tag.textContent = '標準基礎配備';
+        listEl.appendChild(tag);
+      } else {
+        cfgState.addons.forEach(key => {
+          const tag = document.createElement('span');
+          tag.className = 'addon-tag';
+          tag.textContent = `+ ${CFG_META.addons[key]}`;
+          listEl.appendChild(tag);
+        });
+      }
+
+      // Sync active button states
+      ['tier', 'timber', 'thermal', 'glass'].forEach(group => {
+        document.querySelectorAll(`[data-cfg-group="${group}"] .cfg-option`).forEach(btn => {
+          btn.classList.toggle('is-selected', btn.dataset.value === cfgState[group]);
+        });
+      });
+      document.querySelectorAll('#cfgAddons .cfg-option').forEach(btn => {
+        btn.classList.toggle('is-selected', cfgState.addons.has(btn.dataset.addon));
+      });
+    }
+
+    ['tier', 'timber', 'thermal', 'glass'].forEach(group => {
+      document.querySelectorAll(`[data-cfg-group="${group}"] .cfg-option`).forEach(btn => {
+        btn.addEventListener('click', () => {
+          cfgState[group] = btn.dataset.value;
+          renderConfigurator();
+        });
+      });
+    });
+
+    document.querySelectorAll('#cfgAddons .cfg-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.addon;
+        if (cfgState.addons.has(key)) cfgState.addons.delete(key);
+        else cfgState.addons.add(key);
+        renderConfigurator();
+      });
+    });
+
+    function selectTierIntoConfigurator(tierCode) {
+      cfgState.tier = tierCode;
+      renderConfigurator();
+      const target = document.getElementById('configurator');
+      target.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+      target.scrollIntoView({ behavior: 'smooth' });
+      showToast(`已載入 ${CFG_META.tier[tierCode].label} 至訂製配置器`);
+    }
+
+    /* Sync Configurator -> Booking Form */
+    let syncedSpecString = '';
+    function syncSpecToBooking(withScroll) {
+      const tMeta = CFG_META.tier[cfgState.tier];
+      const wMeta = CFG_META.timber[cfgState.timber];
+      const thMeta = CFG_META.thermal[cfgState.thermal];
+      const gMeta = CFG_META.glass[cfgState.glass];
+      const specCode = `KISO-${cfgState.tier}-${cfgState.timber}-${thMeta.code}-${gMeta.code}`;
+      const addonsText = cfgState.addons.size
+        ? Array.from(cfgState.addons).map(k => CFG_META.addons[k]).join('、')
+        : '無額外選配';
+
+      syncedSpecString = `${tMeta.label}｜${wMeta.label}｜${thMeta.label}（${gMeta.label}｜選配：${addonsText}）`;
+      document.getElementById('formSyncedSummary').textContent = `${tMeta.label}｜${wMeta.label}｜${thMeta.label}`;
+      document.getElementById('formSyncedCode').textContent = `SPEC ID: ${specCode}`;
+      document.getElementById('syncedSpecBanner').style.display = 'flex';
+
+      if (withScroll) {
+        const target = document.getElementById('booking');
+        target.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+        target.scrollIntoView({ behavior: 'smooth' });
+        showToast('已將您的專屬配置摘要帶入預約表單');
+      }
+    }
+
+    document.getElementById('applyConfigToBooking').addEventListener('click', () => syncSpecToBooking(true));
+    document.getElementById('clearSyncedConfig').addEventListener('click', () => {
+      syncedSpecString = '現場顧問協助規劃（未預選型號）';
+      document.getElementById('formSyncedSummary').textContent = '由現場顧問一對一協助規劃尺寸與木種';
+      document.getElementById('formSyncedCode').textContent = 'SPEC ID: CONSULTATION-OPEN';
+      showToast('已重設帶入規格');
+    });
+
+    renderConfigurator();
+    syncSpecToBooking(false);
+
+    /* 9. Booking Role Tabs & Form Submission Modal */
+    let currentRole = 'homeowner';
+    document.querySelectorAll('.role-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('is-active'));
+        tab.classList.add('is-active');
+        currentRole = tab.dataset.role;
+        const stageLabel = document.getElementById('bkStageLabel');
+        const stageSelect = document.getElementById('bkStage');
+        if (currentRole === 'architect') {
+          stageLabel.textContent = '事務所專案階段';
+          stageSelect.innerHTML = `
+            <option value="概念提案 / 平面配置階段">概念提案 / 平面配置階段</option>
+            <option value="施工圖 / 機電給排水協調階段">施工圖 / 機電給排水協調階段</option>
+            <option value="木作進場前實機選樣">木作進場前實機選樣</option>
+          `;
+        } else {
+          stageLabel.textContent = '宅邸裝潢階段';
+          stageSelect.innerHTML = `
+            <option value="預售屋客變 / 毛胚規劃中">預售屋客變 / 毛胚規劃中</option>
+            <option value="新成屋裝潢設計階段">新成屋裝潢設計階段</option>
+            <option value="已入住成屋・尋求局部微改裝嵌入">已入住成屋・尋求局部微改裝嵌入</option>
+          `;
+        }
+      });
+    });
+
+    const bookingForm = document.getElementById('bookingForm');
+    const bookingModal = document.getElementById('bookingModal');
+
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('bkName').value.trim();
+      const phone = document.getElementById('bkPhone').value.trim();
+      if (!name || !phone) {
+        showToast('請填寫貴賓姓名與聯絡電話，以便顧問與您聯繫');
+        if (!name) document.getElementById('bkName').focus();
+        else document.getElementById('bkPhone').focus();
+        return;
+      }
+
+      const svcType = document.getElementById('bkType').value;
+      const showroom = document.getElementById('bkShowroom').value;
+      const stage = document.getElementById('bkStage').value;
+      const dateVal = document.getElementById('bkDate').value || '由顧問來電協調最佳時段';
+      const specCode = document.getElementById('specCodeOutput').textContent;
+      const refNum = 'KS-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+
+      document.getElementById('modalDetails').innerHTML = `
+        <div><span style="color:var(--text-muted);">預約編號：</span><strong class="mono" style="color:var(--accent-amber-soft);">${refNum}</strong></div>
+        <div><span style="color:var(--text-muted);">貴賓與身分：</span><strong>${escapeHtml(name)}（${currentRole === 'architect' ? '建築師／室內設計師' : '私人宅邸屋主'}）</strong></div>
+        <div><span style="color:var(--text-muted);">服務項目：</span><strong>${escapeHtml(svcType)}</strong></div>
+        <div><span style="color:var(--text-muted);">指定據點：</span><strong>${escapeHtml(showroom)}</strong></div>
+        <div><span style="color:var(--text-muted);">期望日期：</span><strong>${escapeHtml(dateVal)}（${escapeHtml(stage)}）</strong></div>
+        <div style="margin-top:8px; padding-top:8px; border-top:1px dashed rgba(255,255,255,0.08);">
+          <span style="color:var(--text-muted);">配置規格碼：</span><strong class="mono">${escapeHtml(specCode)}</strong><br/>
+          <span style="color:var(--text-stone); font-size:0.78rem;">${escapeHtml(syncedSpecString)}</span>
+        </div>
+      `;
+
+      bookingModal.classList.add('is-open');
+    });
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      bookingModal.classList.remove('is-open');
+    });
+
+    bookingModal.addEventListener('click', (e) => {
+      if (e.target === bookingModal) bookingModal.classList.remove('is-open');
+    });
+
+    document.getElementById('copySpecBtn').addEventListener('click', () => {
+      const code = document.getElementById('specCodeOutput').textContent;
+      const payload = `森境 KISO 訂製規格｜${code}\n${syncedSpecString}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(payload).then(() => showToast('已複製專屬配置代碼至剪貼簿'));
+      } else {
+        showToast(`配置代碼：${code}`);
+      }
+    });
+  </script>
+</body>
+</html>
